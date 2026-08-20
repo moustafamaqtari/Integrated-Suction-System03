@@ -1,0 +1,6 @@
+{
+  "appId": "com.nizam.shafet",
+  "appName": "نظام إدارة الشفط المتكامل",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}

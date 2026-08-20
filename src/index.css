@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Tajawal", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-primary: var(--primary-color, #0D9488);
+  --color-primary-light: var(--primary-light, #14B8A6);
+  --color-primary-dark: var(--primary-dark, #0F766E);
+  --color-accent: #D97706;
+  --color-accent-light: #F59E0B;
+  --color-success: #059669;
+  --color-success-light: #D1FAE5;
+  --color-warning: #D97706;
+  --color-warning-light: #FEF3C7;
+  --color-danger: #DC2626;
+  --color-danger-light: #FEE2E2;
+}
+
+:root {
+  --radius: 16px;
+  --primary-color: #0D9488;
+  --primary-light: #14B8A6;
+  --primary-dark: #0F766E;
+  --bg-page: #F0FDF4;
+  --bg-card: #FFFFFF;
+  --text-main: #1E293B;
+  --text-muted: #64748B;
+  --border-color: #E2E8F0;
+  --input-bg: #F8FAFC;
+
+  /* Prevent html2canvas oklch parsing errors by providing hex fallbacks for slate colors if used in v4 */
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
+}
+
+.dark {
+  --bg-page: #0F172A;
+  --bg-card: #1E293B;
+  --text-main: #F8FAFC;
+  --text-muted: #94A3B8;
+  --border-color: #334155;
+  --input-bg: #0F172A;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+  width: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Force dark mode theme colors on specific tailwind classes if needed, 
+   but ideally we should try to use the variables directly in components 
+   or use tailwind's dark: mode. 
+   However, since the app is already built with specific classes, 
+   we can override them here for a quick fix. */
+
+.dark .bg-white {
+  background-color: var(--bg-card) !important;
+}
+
+.dark .text-gray-900, .dark .text-slate-900 {
+  color: var(--text-main) !important;
+}
+
+.dark .text-gray-800, .dark .text-slate-800 {
+  color: #E2E8F0 !important;
+}
+
+.dark .text-gray-700, .dark .text-slate-700 {
+  color: #CBD5E1 !important;
+}
+
+.dark .text-gray-600, .dark .text-slate-600 {
+  color: var(--text-muted) !important;
+}
+
+.dark .text-gray-500, .dark .text-slate-500 {
+  color: #CBD5E1 !important;
+}
+
+.text-gray-500, .text-slate-500 {
+  color: #52525B !important;
+}
+
+.dark .text-gray-400, .dark .text-slate-400 {
+  color: #94A3B8 !important;
+}
+
+.text-gray-400, .text-slate-400 {
+  color: #71717A !important; 
+}
+
+.dark .border-gray-100, .dark .border-gray-200, .dark .border-slate-100, .dark .border-slate-200 {
+  border-color: var(--border-color) !important;
+}
+
+.dark input, .dark select, .dark textarea {
+  background-color: var(--input-bg) !important;
+  color: var(--text-main) !important;
+  border-color: var(--border-color) !important;
+}
+
+.dark input::placeholder, .dark textarea::placeholder {
+  color: #94A3B8 !important;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #71717A !important;
+}
+
+.dark .bg-gray-50, .dark .bg-slate-50 {
+  background-color: #0F172A !important;
+}
+
+.dark .bg-gray-100, .dark .bg-slate-100 {
+  background-color: #334155 !important;
+}
+
+.custom-padding-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 24px);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

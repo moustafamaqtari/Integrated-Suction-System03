@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix نظام إدارة الشفط المتكامل",
+  "description": "نظام متكامل لإدارة عمليات التوريد والمحاسبة مع ميزة محفظة التسويات الذكية (العجز).",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
